@@ -4,7 +4,7 @@
 
 # APEX
 
-**A Model-Agnostic Multi-Agent Orchestration Platform**
+**APEX: Autonomous Parallel Execution Framework with Hierarchical Agent Orchestration*
 
 *Plan complex requests into a validated Directed Acyclic Graph (DAG), dispatch heterogeneous AI worker agents in parallel, enforce runtime budget & loop circuit breakers, and supervise every execution live.*
 
