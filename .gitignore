@@ -1,0 +1,31 @@
+node_modules/
+node_modules
+out/
+dist/
+backend/dist/
+backend/data/
+.DS_Store
+*.log
+*.rdb
+.vite/
+.env
+.env.*
+!.env.example
+.env.local
+.env.signing
+.gstack/
+
+# signing / notarization secrets — NEVER commit these
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+build/AuthKey_*.p8
+
+# git worktree mounts for hive worker agents
+.worktrees/
+
+# local bundles & Finder duplicate files
+/index-*.js
+*\ 2.*
+*\ [0-9].*
