@@ -1,0 +1,170 @@
+/* Design tokens — mirrors tokens.ts. Update both together. */
+:root {
+  /* ── APEX "Blue Silver" (light) ───────────────────────────────────────────
+     From the APEX UI/UX style guide (apex-product/style-guide.html). Variable
+     names are the app's historical ones; values are the guide's shadcn tokens:
+     cream-* = surfaces, ink-* = text, lemon = brand primary (Apex Blue). */
+  --apex-cream-50:  #F3F6FB;   /* --background — silver ground */
+  --apex-cream-100: #FFFFFF;   /* --card */
+  --apex-cream-200: #E8EDF5;   /* --secondary — inset areas */
+  --apex-cream-300: #DCE3EE;   /* --border */
+  --apex-paper-100: #FBFCFE;   /* --console-bg — terminals, code */
+  --apex-paper-200: #F3F6FB;
+
+  /* ── Text (silver ramp) ───────────────────────────────────────────────────*/
+  --apex-ink-900: #0F1829;     /* --foreground */
+  --apex-ink-800: #1D2B45;
+  --apex-ink-700: #3A465C;
+  --apex-ink-600: #5C6980;     /* --muted-foreground */
+  --apex-ink-500: #5C6980;
+  --apex-ink-400: #7D8AA0;
+  --apex-ink-300: #B8C3D4;     /* --border-strong */
+  --apex-ink-200: #DCE3EE;
+  --apex-ink-100: #E8EDF5;
+
+  /* ── Accents ──────────────────────────────────────────────────────────────
+     lemon = Apex Blue (primary, focus, the Legend). The rest map to the guide's
+     semantic + role colours so per-agent accents stay on-palette. */
+  --apex-lemon: #2557E6;       --apex-lemon-light: #E6EEFF;   /* primary / accent */
+  --apex-sky:   #0A6EA3;       --apex-sky-light:   #E1F1FA;   /* role: researcher */
+  --apex-mint:  #17794F;       --apex-mint-light:  #E3F5EC;   /* success */
+  --apex-coral: #C23131;       --apex-coral-light: #FDE8E8;   /* danger */
+  --apex-lilac: #6D4AE8;       --apex-lilac-light: #EEE9FD;   /* role: designer */
+  --apex-peach: #9A5600;       --apex-peach-light: #FFF1D6;   /* warning */
+  --apex-spark: #FF9F1C;       /* mascot flag + celebratory only, never text */
+  --apex-snow:  #EEF3FA;
+
+  /* ── Roles (mascot Pin colours) ───────────────────────────────────────────*/
+  --apex-role-legend: #2557E6;  --apex-role-designer: #6D4AE8; --apex-role-builder: #07796A;
+  --apex-role-tester: #9A5600;  --apex-role-researcher: #0A6EA3; --apex-role-writer: #C2386A;
+  --apex-role-fg: #FFFFFF;
+
+  /* ── Status (colour + icon + word, never colour alone) ────────────────────*/
+  --apex-status-idle:       #7D8AA0;
+  --apex-status-thinking:   #2557E6;
+  --apex-status-working:    #2557E6;   /* running = primary */
+  --apex-status-waiting:    #9A5600;
+  --apex-status-blocked:    #9A5600;   /* needs you = warning */
+  --apex-status-success:    #17794F;
+  --apex-status-ghost:      #C5CEDD;
+  --apex-status-compacting: #6D4AE8;
+  --apex-status-looping:    #C2386A;
+  --apex-status-typing:     #0A6EA3;
+
+  /* ── Spacing ──────────────────────────────────────────────────────────────*/
+  --apex-space-0: 0px;
+  --apex-space-1: 4px;
+  --apex-space-2: 8px;
+  --apex-space-3: 12px;
+  --apex-space-4: 16px;
+  --apex-space-5: 24px;
+  --apex-space-6: 32px;
+  --apex-space-7: 48px;
+  --apex-space-8: 64px;
+
+  /* ── Border radius ────────────────────────────────────────────────────────*/
+  --apex-radius-sm:   6px;
+  --apex-radius-md:   8px;
+  --apex-radius-lg:   10px;
+  --apex-radius-xl:   14px;
+  --apex-radius-full: 9999px;
+
+  /* ── Typography ───────────────────────────────────────────────────────────
+     Geist for all interface text, Geist Mono for console, code, IDs and numbers
+     (both OFL, bundled in assets/fonts so the app renders offline). */
+  --apex-font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", sans-serif;
+  --apex-font-ui:      "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", sans-serif;
+  --apex-font-mono:    "Geist Mono", ui-monospace, "SF Mono", Menlo, "PingFang SC", "Microsoft YaHei", "Noto Sans Mono CJK SC", "Geeza Pro", "Noto Naskh Arabic", monospace;
+
+  /* ── Type scale ───────────────────────────────────────────────────────────*/
+  --apex-text-display-lg: 15px;
+  --apex-text-display-md: 13px;
+  --apex-text-display-sm: 11px;
+  --apex-text-body-lg:    16px;
+  --apex-text-body-md:    14px;
+  --apex-text-body-sm:    13px;
+  --apex-text-mono-md:    13px;
+  --apex-text-mono-sm:    12px;
+
+  /* ── Line heights ─────────────────────────────────────────────────────────*/
+  --apex-lh-display-lg: 24px;
+  --apex-lh-display-md: 20px;
+  --apex-lh-display-sm: 16px;
+  --apex-lh-body-lg:    24px;
+  --apex-lh-body-md:    20px;
+  --apex-lh-body-sm:    20px;
+  --apex-lh-mono:       20px;
+
+  /* ── Shadows ──────────────────────────────────────────────────────────────
+     Edges as a 1px semi-transparent ring + a soft blue-tinted lift. */
+  --apex-shadow-hard: 0 1px 2px rgba(15,24,41,.06), 0 0 0 1px rgba(15,24,41,.07);
+  --apex-shadow-sm:   0 1px 2px rgba(15,24,41,.06), 0 0 0 1px rgba(15,24,41,.07);
+  --apex-shadow-md:   0 1px 2px rgba(15,24,41,.05), 0 10px 28px -10px rgba(37,87,230,.18), 0 0 0 1px rgba(15,24,41,.07);
+  --apex-shadow-lg:   0 30px 70px -24px rgba(15,24,41,.32), 0 0 0 1px rgba(15,24,41,.09);
+  --apex-shadow-xl:   0 30px 70px -24px rgba(15,24,41,.32), 0 0 0 1px rgba(15,24,41,.09);
+
+  /* ── Panel border tokens ──────────────────────────────────────────────────
+     Kept as inset box-shadow so components need no markup change.
+     Combined with a drop shadow in PixelPanel for the card look. */
+  --apex-panel-border:          inset 0 0 0 1px var(--apex-cream-300);
+  --apex-panel-border-inset:    inset 0 0 0 1px var(--apex-ink-100);
+  --apex-panel-border-terminal: inset 0 0 0 1px var(--apex-cream-300);
+  --apex-panel-border-dialog:   inset 0 0 0 1px var(--apex-ink-300);
+
+  /* Text on an accent fill — accents are now saturated, so white reads cleanly. */
+  --apex-on-accent: #FFFFFF;
+}
+
+/* ── Dark theme ───────────────────────────────────────────────────────────────
+   Warm-slate dark: deep warm neutrals rather than pure zinc.
+   Primary text ≥ 11:1, borders ≥ 3:1. */
+:root[data-apex-theme='dark'] {
+  /* ── APEX "Midnight Silver" (dark) ──────────────────────────────────────── */
+  --apex-cream-50:  #0A0E16;   /* --background */
+  --apex-cream-100: #101725;   /* --card */
+  --apex-cream-200: #172033;   /* --secondary */
+  --apex-cream-300: #1F2A3F;   /* --border */
+  --apex-paper-100: #070A11;   /* --console-bg */
+  --apex-paper-200: #0A0E16;
+
+  --apex-ink-900: #E8EEF9;
+  --apex-ink-800: #D5DDEC;
+  --apex-ink-700: #C9D3E6;
+  --apex-ink-600: #8190AA;
+  --apex-ink-500: #8190AA;
+  --apex-ink-400: #6B7A96;
+  --apex-ink-300: #33415C;
+  --apex-ink-200: #1F2A3F;
+  --apex-ink-100: #172033;
+
+  --apex-lemon: #7AA2FF;       --apex-lemon-light: #142447;
+  --apex-sky:   #5CC4F2;       --apex-sky-light:   #0E2A3A;
+  --apex-mint:  #3DD598;       --apex-mint-light:  #0F2B22;
+  --apex-coral: #FF7B7B;       --apex-coral-light: #331616;
+  --apex-lilac: #A892FF;       --apex-lilac-light: #221A47;
+  --apex-peach: #F5B544;       --apex-peach-light: #2E2411;
+  --apex-spark: #FFB84D;
+  --apex-snow:  #DCE5F5;
+  --apex-on-accent: #06122E;
+
+  --apex-role-legend: #7AA2FF;  --apex-role-designer: #A892FF; --apex-role-builder: #3DD6B8;
+  --apex-role-tester: #F5B544;  --apex-role-researcher: #5CC4F2; --apex-role-writer: #FF8FB1;
+  --apex-role-fg: #07101F;
+
+  --apex-status-idle:       #6B7A96;
+  --apex-status-thinking:   #7AA2FF;
+  --apex-status-working:    #7AA2FF;
+  --apex-status-waiting:    #F5B544;
+  --apex-status-blocked:    #F5B544;
+  --apex-status-success:    #3DD598;
+  --apex-status-ghost:      #33415C;
+  --apex-status-compacting: #A892FF;
+  --apex-status-looping:    #FF8FB1;
+  --apex-status-typing:     #5CC4F2;
+
+  --apex-shadow-hard: 0 0 0 1px rgba(255,255,255,.07);
+  --apex-shadow-sm:   0 0 0 1px rgba(255,255,255,.07);
+  --apex-shadow-md:   0 10px 28px -10px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+  --apex-shadow-lg:   0 34px 80px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.1);
+  --apex-shadow-xl:   0 34px 80px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.1);
+}
