@@ -1,0 +1,416 @@
+@import './fonts.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The app is a fixed cream/light design. Without declaring it, Chromium on a
+   dark-mode OS styles form controls with the DARK UA scheme — most visibly a
+   white (invisible) text caret on our cream textareas. */
+:root { color-scheme: light; }
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  background: var(--apex-cream-50);
+  color: var(--apex-ink-900);
+  font-family: var(--apex-font-ui);
+  font-size: var(--apex-text-body-md);
+  line-height: var(--apex-lh-body-md);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Belt + suspenders for the caret: follow the ink, never the UA scheme. */
+input, textarea { caret-color: var(--apex-ink-900); }
+
+/* The MOUSE text-select pointer (the I-beam) is a different beast from the
+   caret: it comes from the OS cursor scheme, which `color-scheme` can't touch.
+   On Windows several schemes (and HiDPI variants) draw it white with a hairline
+   outline — invisible hovering over our cream inputs. Replace it with our own
+   inked I-beam wearing a cream halo, so it reads on cream AND on the dark
+   terminal. Falls back to the UA `text` cursor if SVG cursors are unavailable. */
+input, textarea, [contenteditable='true'] {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='17' height='18'><g fill='none' stroke='%23fdf6e3' stroke-width='4' stroke-linecap='round'><path d='M5 2.5h7M8.5 3v12M5 15.5h7'/></g><g fill='none' stroke='%23261d31' stroke-width='1.6' stroke-linecap='round'><path d='M5 2.5h7M8.5 3v12M5 15.5h7'/></g></svg>") 8 9, text;
+}
+
+/* Command Center tab bar scrolls horizontally when it overflows a narrow
+   sidebar; hide the scrollbar (overlay on mac, hidden elsewhere) — scroll with
+   trackpad / Shift+wheel, like a browser tab strip. */
+.apex-tabbar { scrollbar-width: none; -ms-overflow-style: none; }
+.apex-tabbar::-webkit-scrollbar { height: 0; display: none; }
+
+/* Same treatment for a vertical list (the fullscreen agent roster): still
+   scrollable by wheel/trackpad, but the bar itself never takes a slice out of an
+   already narrow rail. */
+.apex-scroll-hidden { scrollbar-width: none; -ms-overflow-style: none; }
+.apex-scroll-hidden::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Focus ring — clean indigo ring */
+:focus-visible {
+  outline: 2px solid var(--apex-lemon);
+  outline-offset: 2px;
+  border-radius: var(--apex-radius-sm);
+}
+
+/* Text inputs — resting border faint, focused border dark and thicker.
+   The resting 1px ink-100 is deliberately quiet so a panel full of boxes stays
+   calm, but that left NOTHING saying which box has the keyboard: these inputs
+   set `outline: none` (the global focus ring above sits OUTSIDE the inset
+   border and reads as detached from it), so the browser's own signal was gone
+   too. Focus now darkens and thickens the inset border instead.
+
+   Inset, so 1px to 2px changes no geometry and the text does not shift when you
+   click into the box. Both :focus and :focus-visible: a textarea you clicked
+   into is exactly as focused as one you tabbed into, and here we WANT the mouse
+   case — it is the one the founder is looking at while typing. */
+.apex-input { box-shadow: inset 0 0 0 1px var(--apex-ink-100); }
+.apex-input:focus,
+.apex-input:focus-visible { box-shadow: inset 0 0 0 2px var(--apex-ink-700); }
+
+/* Custom scrollbar — thin, modern */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--apex-ink-300);
+  border-radius: var(--apex-radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--apex-ink-500); }
+* { scrollbar-width: thin; scrollbar-color: var(--apex-ink-300) transparent; }
+
+/* commit-graph (open-source git visualiser) — harmonise with the pixel theme */
+/* Commit history. The `* { font-family: … !important }` blanket that used to live
+   here existed to reach inside the third-party commit-graph widget; the rows are
+   ours now, so fonts are set per element and the override would only fight the
+   monospace on hashes and timestamps. */
+.apex-commit-graph {
+  background: var(--apex-paper-100);
+  font-family: var(--apex-font-ui);
+  color: var(--apex-ink-900);
+}
+/* Row hover — the whole line is the click target for opening a commit. */
+.apex-commit-graph > div:hover { background: var(--apex-cream-200); }
+
+/* Drag region for hidden inset title bar (mac) */
+.apex-titlebar-drag { -webkit-app-region: drag; }
+.apex-titlebar-nodrag { -webkit-app-region: no-drag; }
+
+/* In-app tooltip for title-bar controls.
+   The native `title` attribute does not reliably render on buttons inside the
+   hiddenInset title bar, so those labels were correct in the markup and simply
+   invisible in the running app. CSS-only on purpose: no state, no re-render, and
+   nothing for the drag region to swallow. Usage: className="apex-tip"
+   data-tip="…". Keep aria-label for screen readers; drop `title` so a native
+   tooltip can never double up on this one. */
+.apex-tip { position: relative; }
+.apex-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  padding: 3px 7px 2px;
+  font-family: var(--apex-font-ui);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--apex-cream-100);
+  background: var(--apex-ink-900);
+  box-shadow: inset 0 0 0 1px var(--apex-ink-700);
+  opacity: 0;
+  pointer-events: none;
+  /* Delay matches the native tooltip feel, so it does not flash while the
+     pointer is just crossing the title bar on its way somewhere else. */
+  transition: opacity 90ms ease-out 400ms;
+  z-index: 100;
+}
+.apex-tip:hover::after,
+.apex-tip:focus-visible::after { opacity: 1; }
+
+/* Left-anchored variant, for a tip on a control that is NOT near the right edge
+   — the default right:0 would run the bubble off toward the sidebar. */
+.apex-tip-left::after { left: 0; right: auto; }
+
+/* Wrapping variant. `nowrap` is right for a two-word title-bar hint and wrong
+   for a sentence that has to say what a button actually does: at 60+ characters
+   a nowrap bubble is wider than the panel it explains. */
+.apex-tip-wrap::after {
+  white-space: normal;
+  width: max-content;
+  max-width: 260px;
+  line-height: 15px;
+}
+
+/* Settings (gear) button in the title bar */
+.apex-settings-btn { transition: background 120ms ease, box-shadow 120ms ease, color 120ms ease; }
+.apex-settings-btn:hover {
+  background: var(--apex-lemon-light) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--apex-lemon) 40%, transparent) !important;
+  color: var(--apex-lemon) !important;
+}
+.apex-settings-btn:active {
+  background: var(--apex-lemon-light) !important;
+  box-shadow: inset 0 0 0 1px var(--apex-lemon) !important;
+  color: var(--apex-lemon) !important;
+}
+
+/* Keyframes */
+@keyframes apex-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes apex-pulse {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%       { transform: scale(0.7); opacity: 0.6; }
+}
+@keyframes apex-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes apex-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes apex-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: .5; }
+  40%           { transform: translateY(-2px); opacity: 1; }
+}
+/* Live-agent glow: a soft ring in the card's status colour that swells and fades. */
+@keyframes apex-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ws-glow) 45%, transparent), var(--apex-shadow-sm); }
+  50%      { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ws-glow) 0%, transparent), var(--apex-shadow-sm); }
+}
+
+/* Workspace cards */
+.apex-ws-card {
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+.apex-ws-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--apex-shadow-lg) !important;
+  animation: none;
+}
+.apex-ws-card:active {
+  transform: translateY(0);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+
+/* xterm: disable font ligatures.
+ * Some browsers (e.g. Firefox 130+) treat sequences like "ff"/"ft"/"fi" as
+ * ligatures, which breaks xterm's per-char width measuring: an "f" gets measured
+ * too narrow and renders with a trailing gap ("f or" instead of "for"). Forcing
+ * ligatures off on both the measure container and the rendered rows keeps the
+ * monospace grid correct. See xtermjs/xterm.js#5156. */
+.xterm,
+.xterm-rows,
+.xterm-width-cache-measure-container {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0 !important;
+}
+
+/* Arabic/RTL in terminals (see terminal/arabicJoiner.ts for the whole recipe).
+   `plaintext` gives each ROW its own base direction from its first strong
+   character — an Arabic row lays out right-to-left and right-aligned, a Latin
+   row is untouched. The span override matters just as much: xterm's DOM
+   renderer emits inline-block spans, which are ATOMIC to the bidi algorithm, so
+   the browser can never reorder them; plain inline text it can. !important is
+   load-bearing: the DOM renderer INJECTS a runtime stylesheet whose rules land
+   after this file and would otherwise win the cascade.
+
+   SCOPED to `.apex-bidi`, which terminalPool puts on a host only when the user
+   has switched Arabic terminals on. Unscoped, these rules would also reshape
+   the terminal of an English user who happened to fall back to the DOM renderer
+   after losing a WebGL lease — a layout change from a feature they never
+   enabled. The WebGL canvas ignores CSS entirely, so this is inert either way
+   for anyone on the GPU renderer. */
+.apex-bidi .xterm .xterm-rows > div,
+.apex-bidi.xterm .xterm-rows > div { unicode-bidi: plaintext !important; }
+.apex-bidi .xterm .xterm-rows > div > span,
+.apex-bidi.xterm .xterm-rows > div > span { display: inline !important; unicode-bidi: normal !important; }
+
+/* ─── RTL app language ───────────────────────────────────────────────────────
+   Everything below is under `[dir="rtl"]`, which i18n/useDirection puts on
+   <html> ONLY for a user who picked a right-to-left app language. For everyone
+   else <html> is `dir="ltr"` and not one of these selectors matches, so this
+   whole section is inert — no specificity change, no inherited property, no
+   repaint. That is the gate the Arabic UI ships under.
+
+   THE TERMINAL GRID IS NOT PROSE, so it does not mirror with the rest of the
+   app. `direction` inherits, and xterm's viewport would pick up `rtl` from
+   <html> and right-align the entire cell grid — reversing box-drawing frames,
+   putting the cursor column on the wrong side, and mirroring every TUI the
+   agents run. The grid is a fixed left-to-right coordinate space that the pty
+   also believes in (it addresses cells by column from the left), so the two
+   have to agree. Per-ROW direction is a separate question and already has an
+   answer: `.apex-bidi` above, which gives each row its own base direction from
+   its own text. That is the right layer for it — this rule pins the container,
+   that one frees the rows. */
+[dir="rtl"] .xterm,
+[dir="rtl"] .xterm-viewport,
+[dir="rtl"] .xterm-screen,
+[dir="rtl"] .xterm-rows,
+[dir="rtl"] .xterm-width-cache-measure-container { direction: ltr; }
+
+/* Tooltip bubbles anchor to an EDGE, and the edge they mean is "the side of the
+   control the text runs away from" — which swaps under RTL. These were written
+   as physical `right: 0` / `left: 0` (the `.apex-tip-left` variant), so in a
+   mirrored UI every tip would hang off the wrong side and the variant meant to
+   pull one back toward the middle would push it further out instead. */
+[dir="rtl"] .apex-tip::after { right: auto; left: 0; }
+[dir="rtl"] .apex-tip-left::after { left: auto; right: 0; }
+
+/* A code span or block keeps its own direction wherever it appears, RTL page or
+   not: reordering a shell command changes what it says. The markdown preview
+   already isolates its own (see `.apex-md-preview code`); this covers the same
+   content rendered outside that wrapper. */
+[dir="rtl"] code,
+[dir="rtl"] pre { direction: ltr; unicode-bidi: isolate; text-align: start; }
+
+/* Scrollbars, sliders and progress fills read from the inline start, so under
+   RTL they should fill from the right. `direction` alone does not reach a
+   native range input's track. */
+[dir="rtl"] input[type="range"] { direction: rtl; }
+
+/* ─── Markdown preview (v0.3.4) ──────────────────────────────────────────────
+   Shared by the IDE split/preview view and the fullscreen file overlay. All
+   colors ride the tokens, so light + dark themes come for free. */
+.apex-md-preview {
+  font-family: var(--apex-font-ui);
+  font-size: 14px; line-height: 1.65;
+  color: var(--apex-ink-900);
+  max-width: 72ch;
+  padding: 16px 20px 32px;
+}
+.apex-md-preview h1, .apex-md-preview h2, .apex-md-preview h3,
+.apex-md-preview h4, .apex-md-preview h5 {
+  color: var(--apex-ink-900);
+  line-height: 1.3;
+  margin: 1.4em 0 0.5em;
+}
+.apex-md-preview h1 { font-size: 24px; border-bottom: 1px solid var(--apex-ink-100); padding-bottom: 6px; }
+.apex-md-preview h2 { font-size: 19px; border-bottom: 1px solid var(--apex-ink-100); padding-bottom: 4px; }
+.apex-md-preview h3 { font-size: 16px; }
+.apex-md-preview h4 { font-size: 14px; }
+.apex-md-preview p { margin: 0.6em 0; }
+.apex-md-preview a { color: var(--apex-sky); }
+.apex-md-preview code {
+  font-family: var(--apex-font-mono); font-size: 12.5px;
+  background: var(--apex-cream-200); padding: 1px 5px; border-radius: 2px;
+}
+.apex-md-preview pre {
+  background: var(--apex-cream-200);
+  box-shadow: inset 0 0 0 1px var(--apex-ink-100);
+  padding: 10px 12px; overflow-x: auto; border-radius: 2px;
+}
+.apex-md-preview pre code { background: transparent; padding: 0; }
+/* Code is LTR no matter what language the prose around it is in: an inline
+   `code` inherits dir from the paragraph holding it, which would flip a shell
+   command or a path. `isolate` keeps it from disturbing the surrounding run.
+   For LTR prose this is what already happened, so nothing moves. */
+.apex-md-preview code, .apex-md-preview pre {
+  direction: ltr; unicode-bidi: isolate; text-align: start;
+}
+.apex-md-preview blockquote {
+  margin: 0.8em 0; padding-block: 2px; padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--apex-ink-300); color: var(--apex-ink-700);
+}
+.apex-md-preview ul, .apex-md-preview ol { padding-inline-start: 22px; margin: 0.5em 0; }
+.apex-md-preview li { margin: 3px 0; }
+.apex-md-preview li::marker { color: var(--apex-ink-500); }
+.apex-md-preview input[type="checkbox"] { accent-color: var(--apex-mint); margin-inline-end: 6px; }
+.apex-md-preview table {
+  border-collapse: collapse; margin: 0.8em 0; display: block; overflow-x: auto;
+}
+.apex-md-preview th, .apex-md-preview td {
+  border: 1px solid var(--apex-ink-100); padding: 5px 10px; text-align: start;
+  font-size: 13px;
+}
+.apex-md-preview th { background: var(--apex-cream-200); font-weight: 600; }
+.apex-md-preview hr { border: none; border-top: 1px solid var(--apex-ink-100); margin: 1.4em 0; }
+/* Real (local) images inside rendered markdown. `max-width: 100%` is the whole
+   trick: agent screenshots are routinely 3000px wide and would otherwise force
+   a horizontal scrollbar on the entire preview pane. The hairline gives a light
+   screenshot an edge against the paper background so it doesn't bleed away. */
+.apex-md-preview .apex-md-image {
+  display: block; max-width: 100%; height: auto; margin: 0.6em 0;
+  box-shadow: inset 0 0 0 1px var(--apex-ink-100);
+  border-radius: 2px;
+}
+.apex-md-preview .apex-md-img {
+  display: inline-block; padding: 2px 8px; font-size: 12px;
+  background: var(--apex-cream-200); box-shadow: inset 0 0 0 1px var(--apex-ink-100);
+  color: var(--apex-ink-500); border-radius: 2px;
+}
+
+/* ─── Markdown inside a card (v0.4.6) ────────────────────────────────────────
+   The same renderer, hosted in a surface that already has its own type: the
+   ASK ME question and the task detail's Q&A trail. It inherits the host's face
+   and size (the mono face those cards set, not the UI face) and drops the document
+   chrome — no 72ch measure, no page padding — so a one-line question is still
+   one line. Every size below is relative, so the host sets the scale. */
+.apex-md-preview.apex-md-card {
+  font-family: inherit; font-size: inherit; line-height: inherit;
+  max-width: none; padding: 0;
+  /* A long path or URL in an agent's question wraps rather than widening the
+     card: the ASK ME column is narrow and does not scroll sideways. */
+  overflow-wrap: anywhere;
+}
+.apex-md-card > :first-child { margin-top: 0; }
+.apex-md-card > :last-child { margin-bottom: 0; }
+.apex-md-card p { margin: 1.1em 0; }
+.apex-md-card h1, .apex-md-card h2, .apex-md-card h3,
+.apex-md-card h4, .apex-md-card h5 {
+  margin: 0.8em 0 0.3em; border-bottom: none; padding-bottom: 0;
+}
+.apex-md-card h1 { font-size: 1.25em; }
+.apex-md-card h2 { font-size: 1.15em; }
+.apex-md-card h3, .apex-md-card h4, .apex-md-card h5 { font-size: 1.05em; }
+.apex-md-card code { font-size: 0.9em; padding: 0 3px; }
+.apex-md-card pre { margin: 0.5em 0; padding: 6px 8px; }
+/* 22px, not less: the list marker is painted OUTSIDE the padding box, and a
+   tighter indent clips "1." against the card's own 9px edge.
+   Logical, to match `.apex-md-preview` above — a card's list indent has to end
+   up on whichever side the list actually starts on, and an ASK ME question or a
+   task Q&A entry is exactly the agent-written text most likely to be Arabic. */
+.apex-md-card ul, .apex-md-card ol { padding-inline-start: 22px; margin: 0.4em 0; }
+.apex-md-card li { margin: 1px 0; }
+.apex-md-card blockquote { margin: 0.5em 0; padding-inline-start: 10px; }
+.apex-md-card hr { margin: 0.8em 0; }
+.apex-md-card table { margin: 0.5em 0; }
+.apex-md-card th, .apex-md-card td { padding: 3px 7px; font-size: 0.9em; }
+
+/* Thinking / working status line — shimmer text (APEX style guide §09). */
+.apex-shimmer-text {
+  background: linear-gradient(90deg, var(--apex-ink-500) 0%, var(--apex-ink-500) 40%, var(--apex-ink-900) 50%, var(--apex-ink-500) 60%, var(--apex-ink-500) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: apex-shimmer 1.8s linear infinite;
+}
+@keyframes apex-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .apex-shimmer-text { animation: none; color: var(--apex-ink-500) !important; background: none; }
+}
+
+/* Menu rows (agent ⋯ menu): quiet hover, no layout shift. */
+.apex-menu-item:hover:not(:disabled), .apex-menu-item:focus-visible { background: var(--apex-cream-200) !important; outline: none; }
+
+/* Task text in History: give the section headings room and a quiet rule. */
+.apex-task-body h4 { margin: 14px 0 4px; font-size: 13px; font-weight: 650; color: var(--apex-ink-900); letter-spacing: 0; }
+.apex-task-body h4:first-child { margin-top: 6px; }
+.apex-task-body ul { padding-left: 18px; margin: 4px 0; }
+.apex-task-body li { margin: 3px 0; }
+.apex-task-body p { margin: 4px 0; }
+.apex-task-body code { font-size: 11.5px; word-break: break-word; }
+
+/* Settings: rows inside a group are separated by a hairline. */
+.apex-settings-row + .apex-settings-row { border-top: 1px solid var(--apex-cream-200); }
