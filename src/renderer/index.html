@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Apex</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.openai.com https://*.openai.com wss://api.openai.com wss://*.openai.com; media-src 'self' blob: mediastream:; frame-src http://localhost:* http://127.0.0.1:*;" />
+    <!-- Type stack: Rajdhani (display), Barlow (UI), IBM Plex Mono (code).
+         v0.4.6: these faces are BUNDLED (src/renderer/src/design/fonts.css)
+         rather than fetched from fonts.googleapis.com, which is blocked in
+         mainland China. The CSP above no longer allows either Google font host. -->
+    <style>
+      #apex-splash {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px;
+        background: #DCE6F0; color: #16283A;
+        font-family: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      }
+      #apex-splash .mk {
+        display: grid; place-items: center; width: 56px; height: 56px;
+        background: #4EA3E3; color: #F2F7FC; border: 4px solid #2E6EA6;
+        font-family: "Rajdhani", monospace; font-size: 16px; letter-spacing: -2px;
+        box-shadow: 4px 4px 0 rgba(22,40,58,0.25);
+      }
+      #apex-splash .title { font-family: "Rajdhani", monospace; font-size: 13px; }
+      #apex-splash .hint { font-size: 15px; color: #5F7386; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="apex-splash">
+        <div class="mk">A</div>
+        <div class="title">APEX</div>
+        <div class="hint">booting the hive…</div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
